@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Competency Matrix — Commodity Trading House</title>
+<style>
+  :root {
+    --green-50:  #F1F7E8;
+    --green-100: #E0EFCB;
+    --green-200: #C0DD97;
+    --green-300: #97C459;
+    --green-400: #639922;
+    --green-500: #4A7D17;
+    --green-600: #3B6D11;
+    --green-700: #2D540C;
+    --green-800: #1F3D08;
+    --green-900: #0F2104;
+
+    --bg:        #FAFAF7;
+    --surface:   #FFFFFF;
+    --ink:       #1A1F17;
+    --ink-soft:  #5A5F55;
+    --ink-faint: #8B8F85;
+    --line:      #E5E7DD;
+    --line-soft: #F0F2EC;
+    --warn:      #B45309;
+    --warn-bg:   #FEF3C7;
+
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', Georgia, serif;
+    --sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --mono:  ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 40px 96px;
+  }
+
+  /* -------- HEADER -------- */
+  .masthead {
+    border-top: 6px solid var(--green-600);
+    padding-top: 28px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-600);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  h1.title {
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  h1.title em {
+    font-style: italic;
+    color: var(--green-700);
+  }
+  .lede {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 620px;
+  }
+  .source-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    min-width: 240px;
+  }
+  .source-card strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .source-card a {
+    color: var(--green-600);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--green-300);
+  }
+
+  /* -------- SECTION NAV -------- */
+  .section-nav {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    margin-bottom: 56px;
+    z-index: 50;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .section-nav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.15s;
+  }
+  .section-nav a:hover {
+    color: var(--green-700);
+    background: var(--green-50);
+  }
+  .section-nav a.active {
+    color: var(--green-700);
+    background: var(--green-50);
+  }
+
+  /* -------- SECTIONS -------- */
+  section {
+    margin-bottom: 80px;
+    scroll-margin-top: 80px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green-600);
+    letter-spacing: 0.1em;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .section-intro {
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    max-width: 760px;
+  }
+
+  /* -------- TIER GRID -------- */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .tier-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .tier-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .tier-card.t1::before { background: var(--green-100); }
+  .tier-card.t2::before { background: var(--green-200); }
+  .tier-card.t3::before { background: var(--green-300); }
+  .tier-card.t4::before { background: var(--green-500); }
+  .tier-card.t5::before { background: var(--green-700); }
+
+  .tier-code {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .tier-label {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.15;
+  }
+  .tier-section {
+    margin-bottom: 12px;
+  }
+  .tier-section-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .tier-section-text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* -------- SKILLS GRID -------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .skill-card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .skill-code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--green-50);
+    color: var(--green-700);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .skill-name {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    flex: 1;
+  }
+  .skill-levels {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+  .skill-def {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .skill-why {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.55;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .skill-why::before {
+    content: 'Why it matters · ';
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green-600);
+    font-weight: 500;
+  }
+
+  /* -------- MATRIX -------- */
+  .matrix-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .matrix-scroll {
+    overflow-x: auto;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 920px;
+  }
+  table.matrix th, table.matrix td {
+    text-align: center;
+    padding: 9px 6px;
+    border-bottom: 1px solid var(--line-soft);
+    border-right: 1px solid var(--line-soft);
+  }
+  table.matrix th:last-child, table.matrix td:last-child { border-right: none; }
+  table.matrix thead th {
+    background: var(--green-700);
+    color: white;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    padding: 12px 6px;
+    text-transform: uppercase;
+    position: sticky;
+    top: 0;
+    border-right: 1px solid var(--green-600);
+  }
+  table.matrix thead th.role-col {
+    text-align: left;
+    padding-left: 18px;
+    min-width: 220px;
+  }
+  table.matrix thead th.tier-col {
+    min-width: 50px;
+  }
+  table.matrix thead th.skill-col {
+    cursor: help;
+    position: relative;
+    min-width: 64px;
+  }
+
+  /* tooltip on skill code */
+  table.matrix thead th.skill-col .tip {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    background: var(--ink);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  table.matrix thead th.skill-col .tip::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom-color: var(--ink);
+  }
+  table.matrix thead th.skill-col:hover .tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  table.matrix tbody td.role-col {
+    text-align: left;
+    padding-left: 18px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  table.matrix tr.fn-row td {
+    background: var(--green-50);
+    color: var(--green-800);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 8px 18px;
+    font-weight: 500;
+    border-right: none;
+  }
+  table.matrix tr:hover td.role-col {
+    background: var(--green-50);
+  }
+
+  /* tier badges */
+  .tier-pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  .tier-pill.t1 { background: #F5F4ED; color: var(--ink-soft); }
+  .tier-pill.t2 { background: var(--green-50); color: var(--green-700); }
+  .tier-pill.t3 { background: var(--green-100); color: var(--green-800); }
+  .tier-pill.t4 { background: var(--green-300); color: var(--green-900); }
+  .tier-pill.t5 { background: var(--green-700); color: white; }
+
+  /* level cell shading */
+  .lvl { font-family: var(--mono); font-weight: 500; font-size: 13px; }
+  .lvl-1, .lvl-2 { background: var(--green-50);  color: var(--green-700); }
+  .lvl-3         { background: var(--green-100); color: var(--green-800); }
+  .lvl-4         { background: var(--green-200); color: var(--green-900); }
+  .lvl-5         { background: var(--green-400); color: white; }
+  .lvl-6         { background: var(--green-600); color: white; }
+  .lvl-7         { background: var(--green-800); color: white; }
+  .lvl-na        { color: var(--ink-faint); }
+
+  /* legend */
+  .matrix-legend {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .legend-group { display: flex; align-items: center; gap: 8px; }
+  .legend-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+  }
+  .legend-swatch {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 22px;
+  }
+
+  /* -------- SELF-ASSESSMENT -------- */
+  .assess {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 32px;
+  }
+  .assess-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .field-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .field input, .field select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--green-400);
+    box-shadow: 0 0 0 3px var(--green-50);
+  }
+
+  .role-summary {
+    display: none;
+    background: var(--green-50);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: var(--green-800);
+    line-height: 1.5;
+  }
+  .role-summary.shown { display: block; }
+  .role-summary strong { color: var(--green-900); font-weight: 500; }
+  .role-summary .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 16px;
+  }
+
+  table.assess-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.assess-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+  }
+  table.assess-table th.center { text-align: center; }
+  table.assess-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+  }
+  table.assess-table td.center { text-align: center; }
+  table.assess-table tr:last-child td { border-bottom: none; }
+
+  .skill-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .skill-cell-name { color: var(--ink); }
+  .skill-cell-code {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .req-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .req-badge.empty { background: var(--line-soft); color: var(--ink-faint); }
+
+  .level-input {
+    width: 60px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 7px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--surface);
+    transition: all 0.15s;
+  }
+  .level-input:focus {
+    outline: none;
+    border-color: var(--green-400);
+    box-shadow: 0 0 0 3px var(--green-50);
+  }
+  .level-input:disabled {
+    background: var(--line-soft);
+    color: var(--ink-faint);
+    cursor: not-allowed;
+  }
+
+  .gap-cell {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .gap-pos { color: var(--green-600); }
+  .gap-neg { color: var(--warn); }
+  .gap-zero { color: var(--ink-soft); }
+  .gap-pos::before { content: '+'; }
+
+  .gap-summary {
+    margin-top: 22px;
+    padding: 18px 22px;
+    background: var(--green-50);
+    border-radius: 8px;
+    border-left: 3px solid var(--green-500);
+    display: none;
+  }
+  .gap-summary.shown { display: block; }
+  .gap-summary h4 {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--green-900);
+  }
+  .gap-summary .stat {
+    display: inline-block;
+    margin-right: 28px;
+    font-size: 13px;
+    color: var(--green-800);
+  }
+  .gap-summary .stat strong {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--green-900);
+    margin-right: 4px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  /* -------- HOW TO USE -------- */
+  .howto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .howto-step {
+    border-top: 2px solid var(--green-300);
+    padding-top: 16px;
+  }
+  .howto-step .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green-600);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .howto-step h3 {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .howto-step p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .caveat {
+    margin-top: 32px;
+    padding: 16px 20px;
+    background: var(--warn-bg);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #78350F;
+    line-height: 1.55;
+  }
+  .caveat strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    color: var(--warn);
+  }
+
+  footer {
+    margin-top: 96px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+  }
+  footer a { color: var(--green-600); text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .page { padding: 32px 20px 64px; }
+    .masthead { grid-template-columns: 1fr; }
+    h1.title { font-size: 32px; }
+    .tier-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr; }
+    .howto-grid { grid-template-columns: 1fr; }
+    .assess-controls { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .section-nav { display: none; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ==================== MASTHEAD ==================== -->
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">SFIA 9 · Skills Framework for the Information Age</div>
+      <h1 class="title">AI Competency Matrix<br><em>for a commodity trading house</em></h1>
+      <p class="lede">A role-by-skill map of the AI knowledge and capability required across a physical and derivatives trading firm — from junior ops to the C-suite. Built on SFIA 9, the open competency standard used by governments and corporates worldwide.</p>
+    </div>
+    <aside class="source-card">
+      <strong>Source framework</strong>
+      SFIA 9 (Oct 2024) — open, employer-led, 12 languages.<br>
+      <a href="https://sfia-online.org/en/tools-and-resources/ai-skills-framework">sfia-online.org/ai-skills-framework</a>
+    </aside>
+  </header>
+
+  <!-- ==================== NAV ==================== -->
+  <nav class="section-nav" id="nav">
+    <a href="#tiers">01 · Tiers</a>
+    <a href="#skills">02 · Skills</a>
+    <a href="#matrix">03 · Matrix</a>
+    <a href="#assess">04 · Self-Assessment</a>
+  </nav>
+
+  <!-- ==================== TIERS ==================== -->
+  <section id="tiers">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>AI capability tiers</h2>
+    </div>
+    <p class="section-intro">Five tiers describing the depth of AI capability needed across the firm. Assign each role a tier first, then use the matrix to set required SFIA levels for each underlying skill.</p>
+    <div class="tier-grid" id="tier-grid"></div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>SFIA skills reference</h2>
+    </div>
+    <p class="section-intro">The nine SFIA 9 skills most relevant to AI in commodity trading, plus AI Literacy as a cross-cutting capability. Levels in parentheses are those defined by SFIA — not all skills span 1–7.</p>
+    <div class="skills-grid" id="skills-grid"></div>
+  </section>
+
+  <!-- ==================== MATRIX ==================== -->
+  <section id="matrix">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Role × skill matrix</h2>
+    </div>
+    <p class="section-intro">Each cell shows the minimum required SFIA level for that role and skill. Hover any skill code in the header for its full name. <strong>—</strong> means the skill is not required for that role.</p>
+
+    <div class="matrix-wrap">
+      <div class="matrix-scroll">
+        <table class="matrix" id="matrix-table"></table>
+      </div>
+    </div>
+
+    <div class="matrix-legend">
+      <div class="legend-group">
+        <span class="legend-label">SFIA level</span>
+        <span class="legend-swatch lvl lvl-1">1</span>
+        <span class="legend-swatch lvl lvl-2">2</span>
+        <span class="legend-swatch lvl lvl-3">3</span>
+        <span class="legend-swatch lvl lvl-4">4</span>
+        <span class="legend-swatch lvl lvl-5">5</span>
+        <span class="legend-swatch lvl lvl-6">6</span>
+        <span class="legend-swatch lvl lvl-7">7</span>
+      </div>
+      <div class="legend-group">
+        <span class="legend-label">1=Follow · 2=Assist · 3=Apply · 4=Enable · 5=Ensure/Advise · 6=Initiate · 7=Set Strategy</span>
+      </div>
+    </div>
+
+    <div class="matrix-legend" style="margin-top:8px;">
+      <div class="legend-group">
+        <span class="legend-label">AI tier</span>
+        <span class="tier-pill t1">T1</span>
+        <span class="tier-pill t2">T2</span>
+        <span class="tier-pill t3">T3</span>
+        <span class="tier-pill t4">T4</span>
+        <span class="tier-pill t5">T5</span>
+      </div>
+      <div class="legend-group">
+        <span class="legend-label">T1=Aware · T2=User · T3=Power User · T4=Practitioner · T5=Strategist</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ASSESS ==================== -->
+  <section id="assess">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Individual self-assessment</h2>
+    </div>
+    <p class="section-intro">Select your role to load required levels automatically, then enter your current level for each skill. Gaps will be calculated for you.</p>
+
+    <div class="assess">
+      <div class="assess-controls">
+        <div class="field">
+          <label class="field-label" for="assess-name">Your name</label>
+          <input type="text" id="assess-name" placeholder="e.g. Xinran">
+        </div>
+        <div class="field">
+          <label class="field-label" for="assess-role">Your role</label>
+          <select id="assess-role">
+            <option value="">— Select a role —</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="role-summary" id="role-summary"></div>
+
+      <div id="assess-table-wrap">
+        <div class="empty-state">Select a role above to begin.</div>
+      </div>
+
+      <div class="gap-summary" id="gap-summary"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Built on <a href="https://sfia-online.org/en/tools-and-resources/ai-skills-framework">SFIA 9 AI Skills Framework</a> · open and free to use</span>
+    <span>Calibrated for commodity trading houses</span>
+  </footer>
+
+</div>
+
+<script>
+// =========== DATA ===========
+const TIERS = [
+  {code:'T1', label:'AI Aware', who:'Every employee. Admin, junior ops, support.',
+   what:'Knows what GenAI is and isn\'t. Uses approved tools for drafting and summarising. Follows data-handling policy. Recognises hallucination risk.',
+   sfia:'Generic attribute: Digital mindset (basic).'},
+  {code:'T2', label:'AI User', who:'Most knowledge workers. Traders, ops, finance, HR, legal.',
+   what:'Active daily use of AI in workflow. Prompt engineering for analysis, document review, market research. Validates outputs against domain knowledge.',
+   sfia:'AI literacy: working level. MLNG/DATS at L2 awareness only.'},
+  {code:'T3', label:'AI Power User', who:'Quant analysts, desk analysts, structurers, research, market risk.',
+   what:'Builds AI-assisted workflows in Python/Excel. Uses AI APIs to automate analysis. Critically evaluates model outputs. Understands ML, RAG basics.',
+   sfia:'MLNG L2-3, DATS L3, AIDE L3, PROG L3.'},
+  {code:'T4', label:'AI Practitioner', who:'Data scientists, ML engineers, quant developers, AI/data team.',
+   what:'Builds, deploys, and maintains AI/ML systems in production. Owns model lifecycle, MLOps, validation. Designs RAG/agent systems for the firm.',
+   sfia:'MLNG L4-5, DATS L4-5, DENG L4-5, AIDE L4, PROG L4-5.'},
+  {code:'T5', label:'AI Strategist', who:'CTO/CDO, Head of Analytics, CRO, Desk Heads, MD/CEO.',
+   what:'Sets AI strategy and risk appetite. Owns AI governance, vendor selection, ethics. Allocates capital to AI. Communicates AI risk to board.',
+   sfia:'MLNG L6, AIDE L5-6, IRMG L6-7, leadership generic attributes.'}
+];
+
+const SKILLS = [
+  {code:'AI-LIT', name:'AI Literacy', levels:'Tier 1–5',
+   def:'Cross-cutting capability — knowing what AI can/cannot do, prompting, output validation, data hygiene, policy compliance. Not a discrete SFIA skill but a generic attribute.',
+   why:'Every trader, ops person, and back-office staffer touches GenAI tools. Without literacy, the firm faces leakage of position/client data into public LLMs.'},
+  {code:'MLNG', name:'Machine Learning', levels:'L2–L6',
+   def:'Developing systems that learn from data and experience, improving performance, accuracy and adaptability in dynamic environments.',
+   why:'Price forecasting (sugar, palm, dairy), basis modelling, freight optimisation, anomaly detection in P&L, signal generation for systematic strategies.'},
+  {code:'DATS', name:'Data Science', levels:'L2–L6',
+   def:'Applying mathematics, statistics, data mining and predictive modelling techniques to gain insights, predict behaviours and generate value from data.',
+   why:'Yield prediction, weather/satellite data analysis, demand forecasting, vol surface modelling, alternative data ingestion.'},
+  {code:'AIDE', name:'AI & Data Ethics', levels:'L3–L6',
+   def:'Implementing and promoting ethical practices in the design, development, deployment and use of AI and data technologies.',
+   why:'Trading involves market-sensitive data and counterparty PII. AI ethics is now a regulator focus — MAS, EU AI Act, Singapore Model AI Governance Framework.'},
+  {code:'DENG', name:'Data Engineering', levels:'L2–L6',
+   def:'Designing, building, operationalising, securing and monitoring data pipelines, stores and real-time processing systems for scalable and reliable data management.',
+   why:'Trading floor needs near-real-time data: futures prices, satellite imagery, vessel positions, weather. AI is only as good as the pipeline behind it.'},
+  {code:'DATM', name:'Data Management', levels:'L4–L7',
+   def:'Developing, championing and managing strategies, policies and standards for using data effectively across an organisation.',
+   why:'Master data — counterparties, contracts, ports, products — is the foundation of all trading analytics. Bad data, bad AI.'},
+  {code:'BINT', name:'Business Intelligence', levels:'L2–L5',
+   def:'Developing, producing and delivering regular and one-off management information to provide insights and aid decision-making.',
+   why:'Position dashboards, P&L attribution, exposure reports — increasingly AI-augmented (natural language query, auto-summarisation).'},
+  {code:'IRMG', name:'Information Management', levels:'L3–L7',
+   def:'Managing the organisation\'s information assets including data, content and knowledge across their lifecycle.',
+   why:'Trading firms hold contracts, voyage docs, confirmations, research. AI document extraction (RAG over contracts) requires good IM.'},
+  {code:'PROG', name:'Programming', levels:'L2–L5',
+   def:'Developing software components to deliver value to stakeholders.',
+   why:'AI-assisted coding (Copilot, Cursor) is now standard. Quants, analysts, and even some traders write Python with AI assistance.'},
+  {code:'GOVN', name:'Governance', levels:'L6–L7',
+   def:'Establishing and overseeing an organisation\'s approach to information, technology, AI and digital matters.',
+   why:'AI governance committee, model risk policy, third-party AI vendor due diligence — board-level concerns in regulated trading.'}
+];
+
+// Skill keys for matrix data lookup
+const SKILL_KEYS = ['AI-LIT','MLNG','DATS','AIDE','DENG','DATM','BINT','IRMG','PROG','GOVN'];
+
+// Roles: tier + array of required levels in SKILL_KEYS order. null = not required.
+const ROLES = [
+  {fn:'FRONT OFFICE', role:'Physical Trader (junior)',         tier:'T2', lvl:[2,null,null,2, null,null,2,2,null,null]},
+  {fn:'FRONT OFFICE', role:'Physical Trader (senior)',         tier:'T2', lvl:[3,null,2,3,    null,3,3,3,null,null]},
+  {fn:'FRONT OFFICE', role:'Derivatives / Paper Trader',       tier:'T3', lvl:[3,2,3,3,       null,3,3,3,2,null]},
+  {fn:'FRONT OFFICE', role:'Trading Desk Analyst (Quant)',     tier:'T3', lvl:[4,3,4,3,       3,3,4,3,4,null]},
+  {fn:'FRONT OFFICE', role:'Structurer',                       tier:'T3', lvl:[4,3,4,4,       null,3,4,4,3,null]},
+  {fn:'FRONT OFFICE', role:'Originator / Commercial',          tier:'T2', lvl:[3,null,2,3,    null,null,3,2,null,null]},
+  {fn:'FRONT OFFICE', role:'Fundamental Research Analyst',     tier:'T3', lvl:[4,2,4,3,       null,3,4,3,3,null]},
+  {fn:'FRONT OFFICE', role:'Trading Desk Head',                tier:'T5', lvl:[4,3,3,4,       null,4,4,4,null,5]},
+
+  {fn:'RISK & MIDDLE OFFICE', role:'Market Risk Analyst',      tier:'T3', lvl:[4,3,4,4,       null,3,4,3,3,null]},
+  {fn:'RISK & MIDDLE OFFICE', role:'Credit Risk Analyst',      tier:'T3', lvl:[3,2,3,4,       null,3,3,3,2,null]},
+  {fn:'RISK & MIDDLE OFFICE', role:'Compliance Officer',       tier:'T2', lvl:[3,null,2,4,    null,null,3,3,null,4]},
+  {fn:'RISK & MIDDLE OFFICE', role:'Trade Operations / Settlements', tier:'T2', lvl:[2,null,null,3, null,null,2,2,null,null]},
+  {fn:'RISK & MIDDLE OFFICE', role:'Head of Risk',             tier:'T5', lvl:[4,4,4,5,       null,4,4,4,null,6]},
+
+  {fn:'BACK OFFICE', role:'Finance / Accounting',              tier:'T2', lvl:[2,null,2,3,    null,null,2,2,null,null]},
+  {fn:'BACK OFFICE', role:'Treasury',                          tier:'T2', lvl:[3,null,2,3,    null,null,3,2,null,null]},
+  {fn:'BACK OFFICE', role:'Legal Counsel',                     tier:'T2', lvl:[3,null,null,4, null,null,2,3,null,4]},
+
+  {fn:'COMMERCIAL OPS', role:'Logistics / Vessel Operations',  tier:'T2', lvl:[2,null,2,3,    null,null,2,2,null,null]},
+  {fn:'COMMERCIAL OPS', role:'Supply Chain Coordinator',       tier:'T2', lvl:[2,null,2,3,    null,null,2,2,null,null]},
+
+  {fn:'TECHNOLOGY / DATA', role:'Data Analyst',                tier:'T3', lvl:[4,3,4,3,       3,3,4,3,3,null]},
+  {fn:'TECHNOLOGY / DATA', role:'Data Engineer',               tier:'T4', lvl:[4,3,3,4,       5,4,3,3,4,null]},
+  {fn:'TECHNOLOGY / DATA', role:'Data Scientist / ML Engineer',tier:'T4', lvl:[5,5,5,4,       4,4,3,3,4,null]},
+  {fn:'TECHNOLOGY / DATA', role:'Quant Developer',             tier:'T4', lvl:[5,4,5,4,       4,3,3,3,5,null]},
+  {fn:'TECHNOLOGY / DATA', role:'IT Support / DevOps',         tier:'T2', lvl:[3,null,null,3, 3,3,2,3,3,null]},
+
+  {fn:'HR / SUPPORT', role:'HR Business Partner',              tier:'T2', lvl:[3,null,null,4, null,null,2,3,null,null]},
+  {fn:'HR / SUPPORT', role:'General Admin',                    tier:'T1', lvl:[1,null,null,2, null,null,1,1,null,null]},
+
+  {fn:'LEADERSHIP', role:'CFO',                                tier:'T5', lvl:[4,null,3,5,    null,5,5,5,null,6]},
+  {fn:'LEADERSHIP', role:'CTO / Head of Data',                 tier:'T5', lvl:[5,6,5,5,       6,6,5,6,5,6]},
+  {fn:'LEADERSHIP', role:'CRO (Chief Risk Officer)',           tier:'T5', lvl:[5,4,4,6,       null,5,4,5,null,7]},
+  {fn:'LEADERSHIP', role:'CEO / Managing Director',            tier:'T5', lvl:[4,null,null,5, null,4,4,4,null,7]}
+];
+
+// =========== RENDER: TIERS ===========
+const tierGrid = document.getElementById('tier-grid');
+TIERS.forEach(t => {
+  const c = document.createElement('div');
+  c.className = `tier-card ${t.code.toLowerCase()}`;
+  c.innerHTML = `
+    <div class="tier-code">${t.code}</div>
+    <div class="tier-label">${t.label}</div>
+    <div class="tier-section">
+      <div class="tier-section-label">Who</div>
+      <div class="tier-section-text">${t.who}</div>
+    </div>
+    <div class="tier-section">
+      <div class="tier-section-label">What they do</div>
+      <div class="tier-section-text">${t.what}</div>
+    </div>
+    <div class="tier-section" style="margin-bottom:0;margin-top:auto;padding-top:8px;border-top:1px solid var(--line-soft);">
+      <div class="tier-section-label">SFIA depth</div>
+      <div class="tier-section-text" style="font-family:var(--mono);font-size:11px;color:var(--ink-soft)">${t.sfia}</div>
+    </div>
+  `;
+  tierGrid.appendChild(c);
+});
+
+// =========== RENDER: SKILLS ===========
+const skillsGrid = document.getElementById('skills-grid');
+SKILLS.forEach(s => {
+  const c = document.createElement('div');
+  c.className = 'skill-card';
+  c.innerHTML = `
+    <div class="skill-card-head">
+      <span class="skill-code">${s.code}</span>
+      <span class="skill-name">${s.name}</span>
+      <span class="skill-levels">${s.levels}</span>
+    </div>
+    <div class="skill-def">${s.def}</div>
+    <div class="skill-why">${s.why}</div>
+  `;
+  skillsGrid.appendChild(c);
+});
+
+// =========== RENDER: MATRIX ===========
+const matrixTable = document.getElementById('matrix-table');
+
+// Header
+const thead = document.createElement('thead');
+const headTr = document.createElement('tr');
+headTr.innerHTML = `<th class="role-col">Role</th><th class="tier-col">Tier</th>`;
+SKILLS.forEach(s => {
+  const th = document.createElement('th');
+  th.className = 'skill-col';
+  th.innerHTML = `${s.code}<span class="tip">${s.name}</span>`;
+  headTr.appendChild(th);
+});
+thead.appendChild(headTr);
+matrixTable.appendChild(thead);
+
+// Body, grouped by function
+const tbody = document.createElement('tbody');
+let curFn = null;
+ROLES.forEach(r => {
+  if (r.fn !== curFn) {
+    const fnRow = document.createElement('tr');
+    fnRow.className = 'fn-row';
+    const td = document.createElement('td');
+    td.colSpan = 2 + SKILLS.length;
+    td.textContent = r.fn;
+    fnRow.appendChild(td);
+    tbody.appendChild(fnRow);
+    curFn = r.fn;
+  }
+  const tr = document.createElement('tr');
+  let html = `<td class="role-col">${r.role}</td>`;
+  html += `<td><span class="tier-pill ${r.tier.toLowerCase()}">${r.tier}</span></td>`;
+  r.lvl.forEach(lvl => {
+    if (lvl === null) {
+      html += `<td class="lvl lvl-na">—</td>`;
+    } else {
+      html += `<td class="lvl lvl-${lvl}">${lvl}</td>`;
+    }
+  });
+  tr.innerHTML = html;
+  tbody.appendChild(tr);
+});
+matrixTable.appendChild(tbody);
+
+// =========== SELF-ASSESSMENT ===========
+const roleSelect = document.getElementById('assess-role');
+const roleSummary = document.getElementById('role-summary');
+const tableWrap = document.getElementById('assess-table-wrap');
+const gapSummary = document.getElementById('gap-summary');
+
+// Populate role dropdown grouped by function
+let curOg = null;
+ROLES.forEach((r, i) => {
+  if (r.fn !== curOg) {
+    const og = document.createElement('optgroup');
+    og.label = r.fn;
+    og.id = `og-${r.fn.replace(/[^a-z]/gi,'')}`;
+    roleSelect.appendChild(og);
+    curOg = r.fn;
+  }
+  const opt = document.createElement('option');
+  opt.value = i;
+  opt.textContent = r.role;
+  roleSelect.lastChild.appendChild(opt);
+});
+
+function renderAssess(roleIdx) {
+  if (roleIdx === '' || roleIdx === null) {
+    roleSummary.classList.remove('shown');
+    gapSummary.classList.remove('shown');
+    tableWrap.innerHTML = '<div class="empty-state">Select a role above to begin.</div>';
+    return;
+  }
+  const r = ROLES[roleIdx];
+  const tierObj = TIERS.find(t => t.code === r.tier);
+
+  roleSummary.classList.add('shown');
+  roleSummary.innerHTML = `
+    <span class="meta"><strong>${r.role}</strong></span>
+    <span class="meta">Function: <strong>${r.fn}</strong></span>
+    <span class="meta">Tier: <span class="tier-pill ${r.tier.toLowerCase()}">${r.tier}</span> <strong>${tierObj.label}</strong></span>
+  `;
+
+  // Build assessment table
+  let html = `
+    <table class="assess-table">
+      <thead>
+        <tr>
+          <th>Skill</th>
+          <th class="center">Required</th>
+          <th class="center">Your level</th>
+          <th class="center">Gap</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+  SKILLS.forEach((s, idx) => {
+    const req = r.lvl[idx];
+    const reqDisplay = req === null
+      ? `<span class="req-badge empty">—</span>`
+      : `<span class="req-badge lvl-${req}">${req}</span>`;
+    const isNA = req === null;
+    html += `
+      <tr>
+        <td>
+          <div class="skill-cell">
+            <span class="skill-cell-name">${s.name}</span>
+            <span class="skill-cell-code">${s.code}</span>
+          </div>
+        </td>
+        <td class="center" data-req="${req === null ? '' : req}">${reqDisplay}</td>
+        <td class="center">
+          <input type="number" min="1" max="7" class="level-input"
+            data-idx="${idx}" ${isNA ? 'disabled placeholder="—"' : 'placeholder="–"'}>
+        </td>
+        <td class="center gap-cell" data-gap="${idx}">—</td>
+        <td><input type="text" class="level-input" style="width:100%;text-align:left;font-family:var(--sans);font-size:13px;padding:7px 10px" placeholder="Development action…"></td>
+      </tr>
+    `;
+  });
+  html += `</tbody></table>`;
+  tableWrap.innerHTML = html;
+
+  // Wire up input events
+  tableWrap.querySelectorAll('.level-input[type="number"]').forEach(inp => {
+    inp.addEventListener('input', () => updateGaps(roleIdx));
+  });
+  updateGaps(roleIdx);
+}
+
+function updateGaps(roleIdx) {
+  const r = ROLES[roleIdx];
+  let belowCount = 0, atCount = 0, aboveCount = 0, totalReq = 0, totalAssessed = 0;
+
+  tableWrap.querySelectorAll('tbody tr').forEach((tr, idx) => {
+    const req = r.lvl[idx];
+    const inp = tr.querySelector('.level-input[type="number"]');
+    const gapCell = tr.querySelector('.gap-cell');
+    if (req === null) {
+      gapCell.textContent = '—';
+      gapCell.className = 'center gap-cell';
+      return;
+    }
+    totalReq++;
+    const v = parseInt(inp.value, 10);
+    if (isNaN(v)) {
+      gapCell.textContent = '—';
+      gapCell.className = 'center gap-cell';
+      return;
+    }
+    totalAssessed++;
+    const gap = v - req;
+    gapCell.classList.remove('gap-pos','gap-neg','gap-zero');
+    if (gap > 0) {
+      gapCell.textContent = gap;
+      gapCell.className = 'center gap-cell gap-pos';
+      aboveCount++;
+    } else if (gap < 0) {
+      gapCell.textContent = gap;
+      gapCell.className = 'center gap-cell gap-neg';
+      belowCount++;
+    } else {
+      gapCell.textContent = '0';
+      gapCell.className = 'center gap-cell gap-zero';
+      atCount++;
+    }
+  });
+
+  if (totalAssessed === 0) {
+    gapSummary.classList.remove('shown');
+    return;
+  }
+  gapSummary.classList.add('shown');
+  gapSummary.innerHTML = `
+    <h4>Gap analysis</h4>
+    <span class="stat"><strong>${totalAssessed}</strong>/ ${totalReq} skills assessed</span>
+    <span class="stat"><strong>${belowCount}</strong>below required</span>
+    <span class="stat"><strong>${atCount}</strong>meeting required</span>
+    <span class="stat"><strong>${aboveCount}</strong>above required</span>
+  `;
+}
+
+roleSelect.addEventListener('change', e => renderAssess(e.target.value));
+
+// =========== NAV SCROLL HIGHLIGHT ===========
+const navLinks = document.querySelectorAll('.section-nav a');
+const sections = document.querySelectorAll('section');
+function updateActiveNav() {
+  let cur = sections[0].id;
+  const y = window.scrollY + 120;
+  sections.forEach(s => {
+    if (s.offsetTop <= y) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+</script>
+</body>
+</html>
